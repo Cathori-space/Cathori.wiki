@@ -89,7 +89,7 @@ Cathori는 가톨릭대학교 공지사항을 크롤링하여 학생 맞춤형 �
 
 ---
 
-## 5. 도입 계획 (Action Plan)
+## 5. 도입 계획 (AI 초안)
 
 - [ ] PostgreSQL에 PGMQ 확장 설치 및 큐 생성 (`pgmq.create('notification_queue')`)
 - [ ] Spring Boot에서 PGMQ 연동 — JdbcTemplate 또는 pgmq-kotlin-jvm 클라이언트 사용
