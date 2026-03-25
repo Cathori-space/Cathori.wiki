@@ -1,4 +1,4 @@
-### 1️⃣ PostgreSQL 핵심 개념
+### 1. PostgreSQL 핵심 개념
 
 **1.  테이블 / 행 / 컬럼**
 
@@ -146,6 +146,7 @@ psql -U postgres -d mydb
 
 ---
 
+### 2. PostgreSQL 핵심 개념
 클라우드 세팅을 위해 알아야 하는 구조
 
 ```
