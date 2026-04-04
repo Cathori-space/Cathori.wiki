@@ -139,8 +139,8 @@ path에도 동일한 학과코드 포함
 </body>
 </html>
 
+<hr>
 1. 경영대학
-
 경영학과: https://www.catholic.ac.kr/business/index.do
 https://business.catholic.ac.kr/business/community/notice.do
 
