@@ -10,7 +10,8 @@
 <p><strong>작성일: 2026-04-09</strong></p>
 </blockquote>
 <hr>
-<img width="1182" height="849" alt="image" src="https://github.com/user-attachments/assets/f863d8b1-54e5-47b6-8bc6-a57995ba4f2d" />
+<img width="1083" height="764" alt="image" src="https://github.com/user-attachments/assets/34f310d6-c452-4793-a464-db99f2a85056" />
+
 <h2>1. users</h2>
 <h3>개요</h3>
 
@@ -106,6 +107,7 @@ created_at | timestamp | - | Y | now() | 계정 생성 시각
 | posted_at | timestamp | - | Y | - | 공지 원문 등록일 |
 | url | varchar(500) | - | Y | - | 공지 원문 링크. href 전체를 저장 |
 | created_at | timestamp | - | Y | now() | DB 저장 시각 |
+| view_count | bigint | - | Y | - | 해당 공지피드 조회수 |
 
 ### 제약조건
 
