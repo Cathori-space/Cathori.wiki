@@ -44,48 +44,7 @@ created_at | timestamp | - | Y | now() | 계정 생성 시각
 </ul>
 <!-- notionvc: f82a873f-34f2-4a80-98d7-504b07b7d3c7 --><!--EndFragment-->
 </body>
-</html>---
-
-> **작성일: 2026-04-09**
-> 
-
----
-
-![image.png](attachment:0cfc1269-af06-475b-bc78-6ea0c761b63c:image.png)
-
-## 1. users
-
-### 개요
-
-
-> 💡서비스에 가입한 사용자 정보를 저장하는 테이블.
-
-
-
-### 사용 맥락
-
-- 회원가입 시 `이메일`, `비밀번호`, `학과`, `학년`, `재학상태`를 수집해 저장한다.
-- 로그인 시 email + password로 사용자를 식별한다.
-- 알림 발송 시 device_token을 참조해 사용자 기기로 푸시 알림을 전송한다.
-- user_tag, alert_history 테이블에서 user_id로 이 테이블을 참조한다.
-
-### 컬럼 명세
-
-| 컬럼명 | 타입 | PK/FK | NOT NULL | 기본값 | 설명 |
-| --- | --- | --- | --- | --- | --- |
-| id | bigint | PK | Y | - | 사용자 고유 식별자 |
-| email | varchar(100) | - | Y | - | 가톨릭대 이메일. 로그인 ID로 사용 |
-| password | varchar(255) | - | Y | - | 해시 처리된 비밀번호 |
-| department | varchar(30) | - | Y | - | 사용자 학과 |
-| grade | int | - | Y | - | 학년 (1~4) |
-| enrollment_status | varchar(10) | - | Y | - | 재학 상태. 허용값: 재학 / 휴학 |
-| device_token | varchar(255) | - | N | NULL | 푸시 알림 발송용 기기 토큰. 앱 실행 후 알림 권한 허용 시점에 등록 |
-| created_at | timestamp | - | Y | now() | 계정 생성 시각 |
-
-### 제약조건
-
-- email: UNIQUE (중복 가입 방지)
-- enrollment_status: 허용값 재학 / 휴학
+</html>
 
 ---
 
