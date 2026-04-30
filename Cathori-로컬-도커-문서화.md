@@ -3,14 +3,14 @@
 <!--StartFragment--><html><head></head><body><h1>대학교 공지사항 알림 시스템 - Docker 로컬 환경 구축 가이드</h1>
 <h2>📋 목차</h2>
 <ol>
-<li><a href="https://claude.ai/chat/c17063d2-1afe-4b53-a4d3-5573d8a1e3c3#%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98">시스템 아키텍처</a></li>
-<li><a href="https://claude.ai/chat/c17063d2-1afe-4b53-a4d3-5573d8a1e3c3#%EC%82%AC%EC%A0%84-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD">사전 요구사항</a></li>
-<li><a href="https://claude.ai/chat/c17063d2-1afe-4b53-a4d3-5573d8a1e3c3#%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B5%AC%EC%A1%B0">프로젝트 구조</a></li>
-<li><a href="https://claude.ai/chat/c17063d2-1afe-4b53-a4d3-5573d8a1e3c3#docker-%EC%84%A4%EC%A0%95">Docker 설정</a></li>
-<li><a href="https://claude.ai/chat/c17063d2-1afe-4b53-a4d3-5573d8a1e3c3#%ED%99%98%EA%B2%BD-%EB%B3%80%EC%88%98-%EC%84%A4%EC%A0%95">환경 변수 설정</a></li>
-<li><a href="https://claude.ai/chat/c17063d2-1afe-4b53-a4d3-5573d8a1e3c3#%EB%B9%8C%EB%93%9C-%EB%B0%8F-%EC%8B%A4%ED%96%89">빌드 및 실행</a></li>
-<li><a href="https://claude.ai/chat/c17063d2-1afe-4b53-a4d3-5573d8a1e3c3#%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%A0%91%EC%86%8D-%EC%A0%95%EB%B3%B4">서비스 접속 정보</a></li>
-<li><a href="https://claude.ai/chat/c17063d2-1afe-4b53-a4d3-5573d8a1e3c3#%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85">트러블슈팅</a></li>
+<li>시스템 아키텍처</a></li>
+<li>사전 요구사항</a></li>
+<li>프로젝트 구조</a></li>
+<li>Docker 설정</a></li>
+<li>환경 변수 설정</a></li>
+<li>빌드 및 실행</a></li>
+<li>서비스 접속 정보</a></li>
+<li>트러블슈팅</a></li>
 </ol>
 <hr>
 <h2>🏗️ 시스템 아키텍처</h2>
