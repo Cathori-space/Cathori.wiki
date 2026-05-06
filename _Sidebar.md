@@ -22,13 +22,18 @@
     <li>[[가톨릭대학교 학과 페이지 & 학과 공지사항 페이지 url 패턴]]</li>
   </ul>
 <h1>아키텍처</h1>
-  <ul>
-    <li>[[Cathori 전체 서비스 사용자 시나리오]]</li>
-    <li>[[Cathori 메인화면 유스케이스 & 시나리오]]</li>
-    <li>[[Cathori 공지 요약 화면 유스케이스 & 시나리오]]</li>
-    <li>[[Catgori 핵심기능 흐름]]</li>
-    <li>[[ERD 설계 초안]]</li>
-  </ul>
+  <h2>설계 문서</h2>
+    <ul>
+      <li>[[Cathori 전체 서비스 사용자 시나리오]]</li>
+      <li>[[Cathori 메인화면 유스케이스 & 시나리오]]</li>
+      <li>[[Cathori 공지 요약 화면 유스케이스 & 시나리오]]</li>
+      <li>[[Catgori 핵심기능 흐름]]</li>
+      <li>[[ERD 설계 초안]]</li>
+    </ul>
+  <h2>ADR 문서</h2>
+    <ul>
+      <li>[[PostgreSQL 기반 메시지 큐 (PGMQ) ADR 보고서]]</li>
+    </ul>
 <h1>학습 자료</h1>
   <ul>
     <li>[[PostgreSQL & 클라우드 세팅 핵심 개념]]</li>
