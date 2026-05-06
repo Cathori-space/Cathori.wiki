@@ -29,3 +29,8 @@
     <li>[[Catgori 핵심기능 흐름]]</li>
     <li>[[ERD 설계 초안]]</li>
   </ul>
+<h1>학습 자료</h1>
+  <ul>
+    <li>[[PostgreSQL & 클라우드 세팅 핵심 개념]]</li>
+    <li>[[PostgreSQL & 클라우드 세팅 핵심 개념]]</li>
+  </ul>
