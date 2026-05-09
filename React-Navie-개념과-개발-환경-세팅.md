@@ -21,7 +21,8 @@ React Native는 **React.js 기반으로 iOS·Android 네이티브 앱을 만드�
 
 > 📖 **React Native와 React?**
 > 
-> React.js 자체는 플랫폼에 구애받지 않는다(platform-agnostic). react-dom이 웹을 담당하듯이React Native는 모바일을 담당하는 **대안 렌더러**이다.
+> - React.js 자체는 플랫폼에 구애받지 않는다(platform-agnostic) 
+> - react-dom이 웹을 담당하듯이React Native는 모바일을 담당하는 대안 **렌더러**
 
 <br>
 
@@ -71,8 +72,8 @@ RN의 JSX 컴포넌트는 각 플랫폼의 **네이티브 UI 요소로 컴파일
 |공식 추천|✅ 현재 공식 기본값|-|
 
 > **더 편하게 시작하는 방식**
-> - Expo로 시작하고 나중에 필요하면 언제든 Eject해서 React Native CLI 워크플로로 전환 가능하다. 
-> - 따라서 처음엔 Expo로 접근하는게 합리적이다.
+> - Expo로 시작하고 나중에 필요하면 언제든 Eject해서 React Native CLI 워크플로로 전환 가능
+> - 따라서 처음엔 Expo로 접근하는게 합리적
 
 ### 프로젝트 생성 명령어
 
@@ -107,8 +108,8 @@ npx create-expo-app --template blank RNcourse
 ```
 
 > **`app.json`의 용도**
->  - `app.json`은 나중에 앱스토어 배포 시 자주 건드리게 된다. 
->  - 앱 이름, 버전, 아이콘 등 설정한다.
+>  - `app.json`은 나중에 앱스토어 배포 시 자주 건드리게 됨
+>  - 앱 이름, 버전, 아이콘 등 설정 가능
 
 <br>
 
@@ -121,7 +122,8 @@ npm start
 ```
 
 > ⚠️ **작업 과정 중 유의사항**
-> **반드시 코드 작업 중 이 프로세스를 유지해야 한다.** 종료하면 실시간 반영 안 된다.
+> 
+> **반드시 코드 작업 중 이 프로세스를 유지해야 함!** 종료하면 실시간 반영 안 됨
 
 ### 미리보기 방법 3가지
 
@@ -146,11 +148,12 @@ npm start
 3. Simulator.app 실행: `Xcode 우클릭 → Show Package Contents → Contents/Developer/Applications`
 4. `npm start` 후 터미널에서 **`i`** 키 입력
 
-> **동시 실행?**
+> **AND/IOS 동시 실행 가능 여부**
+> 
 > Android와 iOS 동시에 미리보기 가능. `a`랑 `i` 둘 다 눌러도 됨
 
 > **⚠️각 환경에서 개발 시, 주의점**
-> - iOS 시뮬레이터는 macOS에서만 가능.
+> - iOS 시뮬레이터는 macOS에서만 가능
 > - Windows/Linux 사용자는 Android 에뮬레이터만 이용 가능
 
 ### 유용한 터미널 단축키
