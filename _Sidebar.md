@@ -40,8 +40,8 @@
 <h1>학습 자료</h1>
   <ul>
     <li>[[React Navie 개념과 개발 환경 세팅]]</li>
-    <li>[[React Native 기본기 정리]]</li>
-    <li>[[React Zustand(전역 상태 관리) 학습 요약 정리]]</li>
+    <li>[[React Native 기본기 학습 정리]]</li>
+    <li>[[React Zustand 학습 정리 (전역 상태 관리 도구)]]</li>
     <li>[[PostgreSQL & 클라우드 세팅 핵심 개념]]</li>
     <li>[[트랜잭셔널 메시징 & PGMQ 학습 자료]]</li>
     <li>[[스프링에서 예외처리 설계하는 방법]]</li>
