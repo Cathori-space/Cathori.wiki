@@ -1,3 +1,13 @@
+<br>
+
+# 📌 목차
+
+1. [자바 코드가 DB에 쿼리를 보내려면]
+2. [커넥션을 열고, SQL을 실행하고, 결과를 읽는다]
+3. [Statement의 한계 (feat. PreparedStatement)]
+4. [비즈니스 로직보다 긴 준비 코드]
+5. [JDBC의 한계 — 그래서 JDBCTemplate으로]
+
 
 <br>
 
