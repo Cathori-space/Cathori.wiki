@@ -108,7 +108,7 @@ Authorization: Bearer {accessToken}
 - bookmark 테이블에서 DELETE
 - 200 응답
 
-# 4. 🗄️ DB 쿼리
+# 4. 🗄️ DB 쿼리 (쿼리는 참고만)
 
 ```sql
 -- 즐겨찾기 추가
