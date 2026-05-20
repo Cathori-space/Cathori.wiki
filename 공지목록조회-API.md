@@ -76,7 +76,7 @@ GET /api/notices?category=장학&tags=국가장학&page=1&size=20
 - `isBookmarked`는 현재 로그인 사용자 기준 → 비로그인 시 전부 `false`
 - `aiSummary`는 lazy generation — 목록에서는 null일 수 있음 (PENDING 상태)
 
-# 4. 🗄️ DB 쿼리
+# 4. 🗄️ DB 쿼리 (쿼리는 참고만)
 
 ```sql
 SELECT n.*, 
