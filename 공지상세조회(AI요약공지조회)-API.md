@@ -77,7 +77,7 @@ GET /api/notices/1
 - `isBookmarked`는 현재 로그인 사용자 기준 → 비로그인 시 `false`
 - 목록 API와 달리 `bodyText`, `imageUrls` 필드 포함
 
-# 4. 🗄️ DB 쿼리
+# 4. 🗄️ DB 쿼리 (쿼리는 참고만)
 
 ```sql
 -- 공지 조회
