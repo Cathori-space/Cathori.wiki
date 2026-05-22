@@ -1,8 +1,9 @@
+## 4. 공지 검색
 
 ### HTTP 메서드 & URL
 
 ```
-GET /api/notices/search?q=국가장학
+GET /api/notices/search?q=국가장학&page=0&size=10
 ```
 
 - **Query Parameters**
@@ -10,6 +11,8 @@ GET /api/notices/search?q=국가장학
 | 파라미터 | 타입 | 필수 | 설명 |
 | --- | --- | --- | --- |
 | q | String | 필수 | 검색 키워드 |
+| page | int | 선택 | 기본값 0 |
+| size | int | 선택 | 기본값 10 |
 
 ### Request Body
 
@@ -18,32 +21,21 @@ GET /api/notices/search?q=국가장학
 ### Response Body (200 OK)
 
 ```json
-[
-  {
-    "noticeId": 1,
-    "category": "장학",
-    "title": "2026학년도 1학기 국가장학금 신청 안내",
-    "department": "학생지원팀",
-    "publishedAt": "2026-03-28",
-    "dDay": 3
-  },
-  {
-    "noticeId": 2,
-    "category": "학사",
-    "title": "성적우수 핵심인재 장학금 지급 규정 변경",
-    "department": "교무팀",
-    "publishedAt": "2026-03-26",
-    "dDay": null
-  },
-  {
-    "noticeId": 3,
-    "category": "일반",
-    "title": "2026-1학기 장애학생 대상 특별장학금 신청 안내",
-    "department": "학생지원팀",
-    "publishedAt": "2026-03-23",
-    "dDay": null
-  }
-]
+{
+  "content": [
+    {
+      "noticeId": 1,
+      "category": "장학",
+      "title": "2026학년도 1학기 국가장학금 신청 안내",
+      "department": "학생지원팀",
+      "publishedAt": "2026-03-28",
+      "dDay": 3
+    }
+  ],
+  "page": 0,
+  "size": 10,
+  "hasNext": true
+}
 ```
 
 ### Response Body (q가 공백인 경우)
