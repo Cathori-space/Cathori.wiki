@@ -29,6 +29,7 @@
       <li>[[Cathori 전체 서비스 사용자 시나리오]]</li>
       <li>[[Cathori 메인화면 유스케이스 & 시나리오]]</li>
       <li>[[Cathori 공지 요약 화면 유스케이스 & 시나리오]]</li>
+      <li>[[Cathori 검색화면 유스케이스 & 시나리오]]</li>
       <li>[[Catgori 핵심기능 흐름]]</li>
       <li>[[Carhori ERD]]</li>
     </ul>
