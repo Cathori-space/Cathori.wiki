@@ -30,6 +30,10 @@
       <li>[[Cathori 메인화면 유스케이스 & 시나리오]]</li>
       <li>[[Cathori 공지 요약 화면 유스케이스 & 시나리오]]</li>
       <li>[[Cathori 검색화면 유스케이스 & 시나리오]]</li>
+      <li>[[Cathori 로그인화면 유스케이스 & 시나리오]]</li>
+      <li>[[Cathori 회원가입화면 유스케이스 & 시나리오]]</li>
+      <li>[[Cathori 설정화면 유스케이스 & 시나리오]]</li>
+      <li>[[Cathori(서브 시나리오) 관심태그설정화면 유스케이스 & 시나리오]]</li>
       <li>[[Catgori 핵심기능 흐름]]</li>
       <li>[[Carhori ERD]]</li>
     </ul>
