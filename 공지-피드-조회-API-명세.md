@@ -1,70 +1,58 @@
-<html>
-<body>
-<!--StartFragment--><h2>3. 공지 피드조회</h2>
-<h4>HTTP 메서드 &amp; URL</h4>
-<pre><code class="language-java">GET /api/notices?category=장학&amp;tags=국가장학,등록금&amp;page=0&amp;size=20
-</code></pre>
-<ul>
-<li><strong>Query Parameters</strong></li>
-</ul>
+# 공지 피드 조회
 
-파라미터 | 타입 | 필수 | 설명
--- | -- | -- | --
-category | String | 선택 | 일반/학사/장학/취창업
-tags | String | 선택 | 커스텀 태그명, 콤마로 구분
-page | int | 선택 | 기본값 0
-size | int | 선택 | 기본값 20
+> 사용자의 전공과 태그를 기반으로 공지 목록을 페이지네이션으로 조회합니다.
+> 
 
+**`GET /api/notices`**
 
-<h4>RequestBody</h4>
-<ul>
-<li>없음</li>
-</ul>
-<h4>Response Body</h4>
-<blockquote>
-<p>공지 조회 성공</p>
-</blockquote>
-<pre><code class="language-json">{
-  &quot;content&quot;: [
+- 인증 필요: O
+
+### 요청 쿼리 파라미터
+
+| 파라미터 | 타입 | 필수 | 기본값 | 설명 |
+| --- | --- | --- | --- | --- |
+| category | String | N | - | 학사, 장학, 취창업, 일반 |
+| tags | String | N | - | 태그명 필터 (쉼표 구분, 예: `장학금,취업`) |
+| page | int | N | 0 | 페이지 번호 (0부터 시작) |
+| size | int | N | 20 | 페이지당 항목 수 |
+
+### 응답 (200 OK)
+
+```json
+{
+  "content": [
     {
-      &quot;noticeId&quot;: 6,
-      &quot;category&quot;: &quot;취창업&quot;,
-      &quot;title&quot;: &quot;[대학일자리플러스센터] 경기도일자리재단 2026년 「경기청년 해외진출(일본)」 사업 모집 안내&quot;,
-      &quot;department&quot;: &quot;대학일자리플러스센터&quot;,
-      &quot;publishedAt&quot;: &quot;2026-05-21&quot;,
-      &quot;aiSummary&quot;: &quot;[\\&quot;2026년 경기청년 해외진출(일본) 사업 3기 참여자 모집\\&quot;,\\&quot;모집 대상: 경기도 거주 만 19~39세 또는 경기도 소재 4년제 대학 졸업(예정)자로 JLPT 2급 이상 또는 JPT 525점 이상 성적 보유자\\&quot;,\\&quot;주요 내용: 1:1 이력서 첨삭 및 컨설팅, 일본 취업 특강, 해외취업박람회 참여 지원, 모의 면접 및 면접회 참가 기회 제공\\&quot;]&quot;,
-      &quot;url&quot;: &quot;&lt;https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&amp;articleNo=271893&amp;article.offset=0&amp;articleLimit=10&gt;&quot;,
-      &quot;dDay&quot;: 40,
-      &quot;isBookmarked&quot;: false
-    },
-    {
-      &quot;noticeId&quot;: 1,
-      &quot;category&quot;: &quot;장학&quot;,
-      &quot;title&quot;: &quot;[학생지원팀][한국장학재단]2026년 2학기 1차 국가근로장학금 학생 신청기간 안내&quot;,
-      &quot;department&quot;: &quot;학생지원팀&quot;,
-      &quot;publishedAt&quot;: &quot;2026-05-21&quot;,
-      &quot;aiSummary&quot;: &quot;[\\&quot;2026학년도 2학기 국가근로장학금 1차 신청 안내\\&quot;,\\&quot;대한민국 국적으로 국내 대학 재학생 대상, 직전학기 성적 70점/100점 이상, 학자금 지원 구간 9구간 이하 신청 가능\\&quot;,\\&quot;신청 기간: 학생신청 2026.05.22(금) 9시 ~ 26.06.22(월) 18시, 서류제출 및 가구원 동의 2026.05.22(금) 9시 ~ 26.06.29(월) 18시\\&quot;]&quot;,
-      &quot;url&quot;: &quot;&lt;https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&amp;articleNo=271860&amp;article.offset=0&amp;articleLimit=10&gt;&quot;,
-      &quot;dDay&quot;: 32,
-      &quot;isBookmarked&quot;: false
+      "noticeId": "1001",
+      "category": "장학",
+      "title": "[장학] 2024년 2학기 교내 장학금 신청 안내",
+      "department": "학생처",
+      "publishedAt": "2024-08-01",
+      "aiSummary": "[\"교내 장학금 신청 기간은 5/10~5/20입니다\", \"성적 3.0 이상 대상\", \"학생처 방문 접수\"]",
+      "aiSummaryStatus": "SUCCESS",
+      "url": "https://university.ac.kr/notice/1001",
+      "dDay": 7,
+      "viewCount": 342,
+      "isBookmarked": false,
+      "tags": ["장학금"],
+      "deadlineAt": "2024-08-08"
     }
   ],
-  &quot;page&quot;: 0,
-  &quot;size&quot;: 2,
-  &quot;hasNext&quot;: true
+  "page": 0,
+  "size": 20,
+  "hasNext": true
 }
-</code></pre>
-<h4>Response Body</h4>
-<blockquote>
-<p>조회되는 공지가 없을 경우</p>
-</blockquote>
-<pre><code class="language-java">{
-  &quot;content&quot;: [],
-  &quot;page&quot;: 0,
-  &quot;size&quot;: 2,
-  &quot;hasNext&quot;: false
-}
-</code></pre>
-<!-- notionvc: d4e4e890-9af8-426c-9103-9eb3ef4bbb92 --><!--EndFragment-->
-</body>
-</html>
+```
+
+| 필드 | 타입 | 설명 |
+| --- | --- | --- |
+| content | List | 공지 목록 (하위 필드는 위 JSON 참고) |
+| page | int | 현재 페이지 번호 |
+| size | int | 요청 페이지 크기 |
+| hasNext | boolean | 다음 페이지 존재 여부 |
+
+### 예외 응답
+
+| HTTP Status | Code | Message | 원인 |
+| --- | --- | --- | --- |
+| 401 | - | - | JWT 토큰 없음 또는 만료 |
+| 404 | `USER_NOT_FOUND` | 존재하지 않는 사용자입니다 | 토큰의 사용자가 DB에 없음 |
