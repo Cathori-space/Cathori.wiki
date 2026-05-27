@@ -1,57 +1,54 @@
-## 4. 공지 검색
+### 2-2. 공지 검색
 
-### HTTP 메서드 & URL
+> 키워드로 공지를 검색합니다.
+> 
 
-```
-GET /api/notices/search?q=국가장학&page=0&size=10
-```
+**`GET /api/notices/search`**
 
-- **Query Parameters**
+- 인증 필요: O
 
-| 파라미터 | 타입 | 필수 | 설명 |
-| --- | --- | --- | --- |
-| q | String | 필수 | 검색 키워드 |
-| page | int | 선택 | 기본값 0 |
-| size | int | 선택 | 기본값 10 |
+### 요청 쿼리 파라미터
 
-### Request Body
+| 파라미터 | 타입 | 필수 | 기본값 | 설명 |
+| --- | --- | --- | --- | --- |
+| q | String | Y | - | 검색 키워드 (1~100자, SQL 인젝션 문자 불가) |
+| page | int | N | 0 | 페이지 번호 |
+| size | int | N | 10 | 페이지당 항목 수 |
 
-없음
+> 허용되지 않는 문자: `;` `'` `"` `\` `=` `<` `>`
 
-### Response Body (200 OK)
+### 응답 (200 OK)
 
 ```json
 {
   "content": [
     {
-      "noticeId": 1,
+      "noticeId": "1001",
       "category": "장학",
-      "title": "2026학년도 1학기 국가장학금 신청 안내",
-      "department": "학생지원팀",
-      "publishedAt": "2026-03-28",
-      "dDay": 3
+      "title": "[장학] 2024년 2학기 교내 장학금 신청 안내",
+      "department": "학생처",
+      "publishedAt": "2024-08-01",
+      "dDay": 7,
+      "deadlineAt": "2024-08-08"
     }
   ],
   "page": 0,
   "size": 10,
-  "hasNext": true
+  "hasNext": false
 }
 ```
 
-### Response Body (q가 공백인 경우)
+| 필드 | 타입 | 설명 |
+| --- | --- | --- |
+| content | List | 공지 목록 (하위 필드는 위 JSON 참고) |
+| page | int | 현재 페이지 번호 |
+| size | int | 요청 페이지 크기 |
+| hasNext | boolean | 다음 페이지 존재 여부 |
 
-```json
-{
-  "code": "INVALID_INPUT",
-  "message": "검색어를 입력해주세요"
-}
-```
+### 예외 응답
 
-### Response Body (인증 만료)
-
-```json
-{
-  "code": "AUTH_TOKEN_EXPIRED",
-  "message": "인증이 만료되었습니다"
-}
-```
+| HTTP Status | Code | Message | 원인 |
+| --- | --- | --- | --- |
+| 400 | `INVALID_INPUT` | - | q가 비어있거나, 100자 초과, 허용되지 않는 문자 포함 |
+| 401 | - | - | JWT 토큰 없음 또는 만료 |
+| 404 | `USER_NOT_FOUND` | 존재하지 않는 사용자입니다 | 토큰의 사용자가 DB에 없음 |
