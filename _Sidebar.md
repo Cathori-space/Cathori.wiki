@@ -43,7 +43,7 @@
     <ul>
       <li>[[PostgreSQL 기반 메시지 큐 도입 ADR 보고서]]</li>
       <li>[[Spring Batch 도입 검토 ADR 보고서 V1]]</li>
-      <li>[[푸시 알림 발송 트리거 정책 결정 보고서]</li>
+      <li>[[푸시 알림 발송 트리거 정책 결정 보고서]]</li>
     </ul>
 <h1>학습 자료</h1>
   <ul>
