@@ -66,7 +66,7 @@
     <li>[[JDBCTemplate 정리(참고용)]]</li>
     <li>[[JSON 데이터와 직렬화 역직렬화 & 요청 흐름]]</li>
     <li>[[북마크 코드와 Tag 코드 비교 공부]]</li>
-
+    <li>[[SpringCore]]</li>
   </ul>
 
 <h1>컨벤션</h1>
