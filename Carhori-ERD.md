@@ -1,6 +1,6 @@
 ---
 
-> **작성일: 2026-05-31**
+> **최종 업데이트: 2026-06-03**
 > 
 
 ---
@@ -8,11 +8,14 @@
 
 https://dbdiagram.io/d/cathoirERD-69d78a5880896296845829d5
 
+---
+
 ## 1. users
 
 ### 개요
 
 > 서비스에 가입한 사용자 정보를 저장하는 테이블.
+
 
 ### 사용 맥락
 
@@ -43,14 +46,12 @@ https://dbdiagram.io/d/cathoirERD-69d78a5880896296845829d5
 
 ---
 
-<br>
-
 ## 2. refresh_tokens
 
 ### 개요
 
-> 로그인 시 발급된 리프레시 토큰을 저장하는 테이블.
 
+> 로그인 시 발급된 리프레시 토큰을 저장하는 테이블.
 
 ### 사용 맥락
 
@@ -73,8 +74,6 @@ https://dbdiagram.io/d/cathoirERD-69d78a5880896296845829d5
 - token: UNIQUE (토큰 값 중복 방지)
 
 ---
-
-<br>
 
 ## 3. user_tag
 
@@ -104,13 +103,12 @@ https://dbdiagram.io/d/cathoirERD-69d78a5880896296845829d5
 
 ---
 
-<br>
-
 ## 4. notices
 
 ### 개요
 
 > 크롤링을 통해 수집한 공지사항 데이터를 저장하는 테이블.
+
 
 ### 사용 맥락
 
@@ -139,6 +137,7 @@ https://dbdiagram.io/d/cathoirERD-69d78a5880896296845829d5
 | view_count | bigint | - | Y | 0 | 앱 내 공지 상세 조회수 |
 | body_text | text | - | N | NULL | 공지 본문 텍스트 |
 | image_urls_json | text | - | N | NULL | 공지 본문 이미지 URL 목록 (JSON 배열) |
+| alert_dispatched | boolean | - | Y | false | 알림 발송 처리 완료 여부. true이면 스케줄러가 해당 공지를 건너뜀 |
 | created_at | timestamp | - | Y | now() | DB 저장 시각 |
 
 ### 제약조건
@@ -149,8 +148,6 @@ https://dbdiagram.io/d/cathoirERD-69d78a5880896296845829d5
 - ai_summary_status: 허용값 PENDING / SUCCESS / SKIPPED / FAILED
 
 ---
-
-<br>
 
 ## 5. bookmark
 
@@ -179,34 +176,33 @@ https://dbdiagram.io/d/cathoirERD-69d78a5880896296845829d5
 
 ---
 
-<br>
-
 ## 6. alert_history
 
 ### 개요
 
-> 공지에 대한 FCM 알림 발송 처리 이력을 저장하는 테이블.
+> FCM 알림 발송 이력을 **사용자 × 공지** 단위로 저장하는 테이블.
 
 
 ### 사용 맥락
 
-- 발송 스케줄러가 공지에 대한 FCM 요청 처리를 완료할 때마다 이 테이블에 행이 추가된다.
-- 발송 성공/실패 여부를 status로 기록해 재시도 로직의 기준으로 활용한다.
-- 발송 스케줄러는 이 테이블에 존재하지 않는 notice_id를 미발송 공지로 판단한다.
-- FCM → 기기 전달 실패는 우리 서버 책임 범위 밖이며, 이 테이블은 우리 서버가 FCM에 요청을 보냈는지 여부만 기록한다.
+- 발송 스케줄러가 공지에 매칭된 사용자별로 PENDING 행을 일괄 INSERT한 뒤 FCM 결과에 따라 SUCCESS / FAILED로 업데이트한다.
+- 미발송 공지 판단은 이 테이블이 아닌 `notices.alert_dispatched` 플래그로 처리한다.
+- `alarm_status=FAILED`이고 `retry_count < 3`인 행이 재시도 스케줄러의 대상이 된다.
+- `is_read`는 사용자가 앱 내 알림 목록에서 해당 알림을 읽었는지 여부를 추적한다.
 
 ### 컬럼 명세
 
 | 컬럼명 | 타입 | PK/FK | NOT NULL | 기본값 | 설명 |
 | --- | --- | --- | --- | --- | --- |
 | id | bigint | PK | Y | - | 알림 이력 고유 식별자 |
-| notice_id | bigint | FK | Y | - | 처리된 공지. notices.id 참조 |
-| status | varchar(20) | - | Y | - | 처리 결과. 허용값: SUCCESS / PARTIAL_SUCCESS / FAILED |
-| retry_count | int | - | Y | 0 | 재시도 횟수. FAILED 건에 한해 증가 |
-| created_at | timestamp | - | Y | now() | 최초 처리 시각 |
-| updated_at | timestamp | - | Y | now() | 마지막 상태 변경 시각 |
+| user_id | bigint | FK | Y | - | 알림 대상 사용자. users.id 참조 |
+| notice_id | bigint | FK | Y | - | 알림 대상 공지. notices.id 참조 |
+| alarm_status | varchar(10) | - | Y | - | 발송 결과. 허용값: PENDING / SUCCESS / FAILED |
+| is_read | boolean | - | Y | false | 사용자의 알림 읽음 여부 |
+| retry_count | int | - | Y | 0 | FAILED 건의 재시도 횟수. 최대 3회 |
+| created_at | timestamp | - | Y | now() | 최초 이력 생성 시각 |
 
 ### 제약조건
 
-- notice_id: UNIQUE (동일 공지 중복 처리 방지)
-- status: 허용값 SUCCESS / PARTIAL_SUCCESS / FAILED
+- user_id + notice_id: UNIQUE (동일 사용자에게 동일 공지 알림 중복 저장 방지)
+- alarm_status: 허용값 PENDING / SUCCESS / FAILED
