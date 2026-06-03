@@ -53,3 +53,19 @@
 | HTTP Status | Code | Message | 원인 |
 |-------------|------|---------|------|
 | 401 | - | - | JWT 토큰 없음 또는 만료 |
+
+
+
+# 알림 이력 조회 API 명세
+> 특정 알림을 읽음 상태로 변경합니다.
+
+**`PATCH /api/notifications/{alertHistoryId}/read`**
+- 인증 필요: O
+
+### 응답 (204 No Content)
+
+### 예외 응답
+| HTTP Status | Code | Message | 원인 |
+|-------------|------|---------|------|
+| 401 | - | - | JWT 토큰 없음 또는 만료 |
+| 404 | ALERT_NOT_FOUND | 알림을 찾을 수 없습니다 | 존재하지 않는 alertHistoryId이거나 본인 알림이 아님 |
