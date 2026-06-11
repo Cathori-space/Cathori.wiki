@@ -117,7 +117,6 @@
 | **API 서버** | Spring Boot 애플리케이션 | 사용자·공지·알림 설정 관리, 공지 조회 REST API, 알림 트리거 처리 |
 | **크롤러 모듈** | @Scheduled + Jsoup (정적) | 학교 공지 페이지 주기적 크롤링, 공지 파싱 및 DB 저장, 중복 방지 |
 | **DB 계층** | PostgreSQL (메인) | 공지·사용자·알림 설정·키워드 저장 |
-| **메시지 큐** | pgmq | 크롤링 → 알림 처리 비동기 파이프라인 |
 | **알림 인프라** | FCM / Expo Push | 모바일 푸시 알림 전송 |
 | **AI** | CLOVA Studio (HCX-DASH-002) | 공지 본문 요약 생성 |
 | **클라우드 / 인프라** | NCP (Compute Server, Object Storage), Docker, GitHub Actions (CI/CD) | 배포, 정적 파일 저장, 모니터링, 로그 수집 |
@@ -127,8 +126,9 @@
 > - Selenium WebDriver(동적 렌더링 페이지 크롤링 필요 시)
 > - Redis(조회 캐시 부하 발생 시)
 > - Spring AI / BERT 임베딩 모델(유사 키워드 매칭 기능 본격 구현 시). 
+> - pqmg (처리해야될 양이 많아질 때)
 
-초기 MVP는 위 항목들 없이 `@Scheduled` + Jsoup + pgmq 구성으로 출발합니다.
+초기 MVP는 위 항목들 없이 `@Scheduled` + Jsoup 구성으로 출발합니다.
 
 ### 3.2 데이터 흐름 요약
 
@@ -143,7 +143,7 @@
    └─ 공지 메타데이터 저장 (제목·날짜·마감일·링크·카테고리)
    └─ 키워드 매칭 + (선택) AI 요약 생성
          ↓
-④ 큐 적재 (pgmq)
+④ 큐 적재 (InMemory)
    └─ 알림 대상 작업을 큐에 등록 → 비동기 처리
          ↓
 ⑤ 알림 트리거 (Spring 서비스)
@@ -211,7 +211,7 @@
 
 | 영역 | 기술 |
 |------|------|
-| 백엔드 | Spring Boot, JPA, PostgreSQL, pgmq |
+| 백엔드 | Spring Boot, JPA, PostgreSQL |
 | 크롤링 | Jsoup (정적) |
 | 프론트엔드 | React Native (Expo, Android 우선) |
 | 알림 | FCM / Expo Push |
@@ -226,3 +226,4 @@
 | 동적 크롤링 | Selenium WebDriver | JS 렌더링 필요한 동적 페이지 대상 추가 시 |
 | 캐시 | Redis | 조회 트래픽 증가로 DB 부하 발생 시 |
 | AI 임베딩 | Spring AI, BERT model | 유사 키워드 매칭 기능 본격 구현 시 |
+| **메시지 큐** | pgmq | 크롤링 → 알림 처리 비동기 파이프라인 |
