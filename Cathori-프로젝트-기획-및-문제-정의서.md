@@ -1,3 +1,5 @@
+# Cathori 프로젝트 기획서
+
 ## 0. 프로젝트 개요
 
 ### 서비스 소개
@@ -7,7 +9,7 @@
 - **제품명:** Cathori (Catholic + sori)
 - **한 문장 정의:** _"관심 공지를 편하게, 놓치지 않고 알람으로 확인하세요."_
 - **대상:** 가톨릭대학교 학부생 (추후 타 대학 확장 고려)
-- **플랫폼:** 모바일 앱(React Native) or React PWA + 웹 대시보드
+- **플랫폼:** 모바일 앱 (React Native, Android 우선 / iOS 추후)
 
 ---
 
@@ -33,7 +35,7 @@
 | 1 | **공지 자동 크롤링** | 학교 공지 게시판을 주기적으로 크롤링해 새 공지를 자동 수집·저장 |
 | 2 | **관심 키워드 알림** | 사용자가 설정한 키워드(장학, 공모전, 교환학생 등)와 매칭되는 공지 푸시 알림 |
 | 3 | **사용자 정의 키워드** | 미리 정의된 키워드 외에 사용자가 직접 원하는 키워드를 자유롭게 추가 설정(개수 제한 필요) |
-| 4 | **유사 키워드 알림** | 정확한 키워드가 포함되지 않더라도 의미상 관련 있는 공지를 AI 임베딩 기반으로 추천·알림 |
+| 4 | **유사 키워드 알림** | 정확한 키워드가 포함되지 않더라도 의미상 관련 있는 공지를 AI 임베딩 기반으로 추천·알림 (추후 확장) |
 | 5 | **공지 탐색 및 검색** | 앱 내 공지 목록 필터링·검색, 즐겨찾기, 지난 공지 아카이브 제공 |
 
 ---
@@ -45,7 +47,7 @@
 | 서비스 | 대상 / 목적 | 주요 특징 | 우리 서비스에 반영할 내용 |
 |--------|------------|-----------|--------------------------|
 | **아이엠스쿨** | 전국 초중고 학부모 대상 학교 공지 앱 (2026년 2월 서비스 종료) | 학교 공지·가정통신문을 학부모 앱으로 푸시, 학급/학년 단위 구독, 긴급 알림 지원 | 공지 유형별 탭·필터, 알림 빈도·시간대 설정, "중요 공지" 섹션 등 UX 구조 참고 |
-| **학교종이** | 교사-학부모-학생 연결 웹 기반 소통 앱 | 웹 + 모바일 앱 병행 구조, 계정 권한 분리(교사/학부모/학생) | 관리자 대시보드 확장 방향, 웹+앱 병행 전략, 역할 기반 권한 모델 참고 |
+| **학교종이** | 교사-학부모-학생 연결 웹 기반 소통 앱 | 웹 + 모바일 앱 병행 구조, 계정 권한 분리(교사/학부모/학생) | 관리자 대시보드 확장 방향, 역할 기반 권한 모델 참고 |
 | **아냥이** | 안양대 학생 개발자의 학교 공지 알림 앱 프로젝트 (오픈소스) | 크롤링 기반 모바일 앱, 마켓 등록까지 진행 후 서버 이슈로 출시 취소 | 서버 리소스 한계와 장애 대응 사례, 베타 단계 사용자 수 제한 전략 / 코드 직접 참고 가능 (GitHub: juhwankim-dev/pushNotificationApp) |
 
 ### 1.2 기술·아키텍처 유사 사례
@@ -53,8 +55,8 @@
 | 사례 | 기술 스택 | 핵심 구조 | 우리 서비스에 반영할 내용 |
 |------|-----------|-----------|--------------------------|
 | [**학교 공지 크롤러** (Puppeteer + AWS Lambda + DynamoDB + Slack)](https://seohyun0120.tistory.com/entry/severless-%ED%95%99%EA%B5%90-%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD-%ED%81%AC%EB%A1%A4%EB%9F%AC-Puppeteer-AWS-Lambda-DynamoDB-slack) | Node.js, Puppeteer, AWS Lambda, DynamoDB, Slack Webhook | 크론 기반 서버리스 크롤링 → 새 글 감지 → Slack 알림 전송 | "새 글만 감지"하는 중복 방지 로직, 개발 초기 Slack 알림 → 앱 푸시 확장 전략 |
-| [**Puppeteer 학교 공지 크롤링** (중앙대 SW 교육원 클롤링 블로그 글)](https://velog.io/@jeffyoun/Puppeteer%EB%A1%9C-%ED%95%99%EA%B5%90-%EA%B3%B5%EC%A7%80-%EA%B8%80-%ED%81%AC%EB%A1%A4%EB%A7%81-%ED%95%98%EA%B8%B0) | Node.js, Puppeteer | Headless Chrome으로 동적 공지 게시판 접근, 제목·날짜·링크 추출 | 동적 페이지 크롤링 패턴, 공지 데이터 모델(제목/날짜/링크/카테고리) 설계 참고 |
-| [**pushNotificationApp** (juhwankim-dev)](https://github.com/juhwankim-dev/pushNotificationApp) | Kotlin, Android, Python, Firebase | “기술적으로 아냥이 프로젝트가 목표하는 바와 거의 일치” |
+| [**Puppeteer 학교 공지 크롤링** (중앙대 SW 교육원 크롤링 블로그 글)](https://velog.io/@jeffyoun/Puppeteer%EB%A1%9C-%ED%95%99%EA%B5%90-%EA%B3%B5%EC%A7%80-%EA%B8%80-%ED%81%AC%EB%A1%A4%EB%A7%81-%ED%95%98%EA%B8%B0) | Node.js, Puppeteer | Headless Chrome으로 동적 공지 게시판 접근, 제목·날짜·링크 추출 | 동적 페이지 크롤링 패턴, 공지 데이터 모델(제목/날짜/링크/카테고리) 설계 참고 |
+| [**pushNotificationApp** (juhwankim-dev)](https://github.com/juhwankim-dev/pushNotificationApp) | Kotlin, Android, Python, Firebase | "기술적으로 아냥이 프로젝트가 목표하는 바와 거의 일치" | 크롤링 로직, FCM 토큰 관리 구조 직접 참고 |
 | **NoticeBoard** (GitHub: Ravi879) | Android (Java/Kotlin), 백엔드 API | 교직원 공지 등록 → 학생 푸시 수신 | 단순 공지 게시판 아키텍처, FCM 연동 예시 참고 |
 
 ### 1.3 오픈소스에서 직접 가져올 수 있는 요소
@@ -99,22 +101,7 @@
   - 야간 알림 제한 옵션
 ```
 
-### 2.2 웹(PWA) 사용 시, 추가 사용자 시나리오
-
-```
-[모바일 브라우저로 웹 접속]
-    ↓
-[PWA 설치 배너 → 홈 화면에 추가]
-    ↓
-[웹 푸시 알림 권한 허용]
-    ↓
-[브라우저가 닫혀 있어도 새 공지 알림 수신 가능]
-
-[데스크톱 웹에서는 추가로]
-  - 공지 피드 + 마감일 캘린더 뷰 제공
-```
-
-### 2.3 각 시나리오 시퀀스 다이어그램 초안
+### 2.2 각 시나리오 시퀀스 다이어그램 초안
 
 <img width="1410" height="2240" alt="image" src="https://github.com/user-attachments/assets/d72de81f-ba99-439a-abb6-3f88876c6c6b" />
 
@@ -126,35 +113,47 @@
 
 | 계층 | 구성 요소 | 역할 |
 |------|----------|------|
-| **클라이언트 (단말)** | 모바일 앱 (React Native) or PWA (React) | 공지 피드 표시, 관심 키워드 설정, 푸시 알림 수신 및 공지 상세 확인 |
+| **클라이언트 (단말)** | 모바일 앱 (React Native) | 공지 피드 표시, 관심 키워드 설정, 푸시 알림 수신 및 공지 상세 확인 |
 | **API 서버** | Spring Boot 애플리케이션 | 사용자·공지·알림 설정 관리, 공지 조회 REST API, 알림 트리거 처리 |
-| **크롤러 모듈** | Spring Batch / @Scheduled + Jsoup (정적) + Selenium (동적) | 학교 공지 페이지 주기적 크롤링, 공지 파싱 및 DB 저장, 중복 방지 |
-| **DB 계층** | PostgreSQL (메인), Redis (캐시) | 공지·사용자·알림 설정·키워드 임베딩 저장, 잦은 조회 캐시 |
-| **알림 인프라** | FCM (모바일) or Expo Push or Web Push (PWA), (선택) Novu | 채널별 푸시·인앱 알림 전송 |
-| **클라우드 / 인프라** | AWS EC2 / RDS / Docker, GitHub Actions (CI/CD) | 배포, 스케일링, 모니터링, 로그 수집 |
-| **AI(추후 확장)** | Spring AI, gemini api, BERT model | 추후 확장으로 키워드 클러스터링, 유사도 기반 관련 공지 알람까지 염두 |
+| **크롤러 모듈** | @Scheduled + Jsoup (정적) | 학교 공지 페이지 주기적 크롤링, 공지 파싱 및 DB 저장, 중복 방지 |
+| **DB 계층** | PostgreSQL (메인) | 공지·사용자·알림 설정·키워드 저장 |
+| **메시지 큐** | pgmq | 크롤링 → 알림 처리 비동기 파이프라인 |
+| **알림 인프라** | FCM / Expo Push | 모바일 푸시 알림 전송 |
+| **AI** | CLOVA Studio (HCX-DASH-002) | 공지 본문 요약 생성 |
+| **클라우드 / 인프라** | NCP (Compute Server, Object Storage), Docker, GitHub Actions (CI/CD) | 배포, 정적 파일 저장, 모니터링, 로그 수집 |
+
+> **추후 필요 시 검토 항목 (현재 미도입):** 
+> - Spring Batch(크롤링 배치 고도화 시)
+> - Selenium WebDriver(동적 렌더링 페이지 크롤링 필요 시)
+> - Redis(조회 캐시 부하 발생 시)
+> - Spring AI / BERT 임베딩 모델(유사 키워드 매칭 기능 본격 구현 시). 
+
+초기 MVP는 위 항목들 없이 `@Scheduled` + Jsoup + pgmq 구성으로 출발합니다.
 
 ### 3.2 데이터 흐름 요약
 
 ```
-① 크롤러 (Spring Batch / @Scheduled)
-   └─ 5~60분 주기로 학교 공지 페이지 HTML 요청
+① 크롤러 (@Scheduled)
+   └─ 주기적으로 학교 공지 페이지 HTML 요청
          ↓
-② 파싱 (Jsoup / Selenium)
+② 파싱 (Jsoup)
    └─ 공지 리스트 파싱 → 마지막 저장 시점 이후 "새 공지만" 추출
          ↓
 ③ DB 저장 (PostgreSQL)
    └─ 공지 메타데이터 저장 (제목·날짜·마감일·링크·카테고리)
-   └─ 키워드 매칭 + (선택) LLM 임베딩 기반 태그 부여
+   └─ 키워드 매칭 + (선택) AI 요약 생성
          ↓
-④ 알림 트리거 (Spring 서비스)
-   └─ 사용자 관심 키워드 ↔ 새 공지 태그 비교
+④ 큐 적재 (pgmq)
+   └─ 알림 대상 작업을 큐에 등록 → 비동기 처리
+         ↓
+⑤ 알림 트리거 (Spring 서비스)
+   └─ 사용자 관심 키워드 ↔ 새 공지 비교
    └─ 알림 대상 사용자 목록 생성
          ↓
-⑤ 알림 전송 (FCM / Web Push / Novu)
+⑥ 알림 전송 (FCM / Expo Push)
    └─ 단말기에 푸시 알림 발송
          ↓
-⑥ 사용자 앱
+⑦ 사용자 앱
    └─ 알림 클릭 → Spring API 호출 → 공지 상세 화면 표시
 ```
 
@@ -166,7 +165,7 @@
 
 | 대상 | 방식 | 비고 |
 |------|------|------|
-| 가톨릭대 트리니티 포털 | HTML 크롤링 (Jsoup / Selenium) | 로그인 필요 시 Selenium으로 세션 처리 |
+| 가톨릭대 트리니티 포털 | HTML 크롤링 (Jsoup) | 동적 렌더링 필요 시 Selenium 추후 검토 |
 | 학과 홈페이지 공지 게시판 | HTML 크롤링 (Jsoup) | 정적 HTML이므로 Jsoup으로 처리 가능 |
 | 공식 학교 API (가능한 경우) | REST API 연동 | 추후 학교와 협의해 공식 연동 추진 |
 
@@ -176,26 +175,25 @@
 
 | 서비스 | 용도 |
 |--------|------|
-| **FCM or Expo push** | 모바일 앱 푸시 알림 (Android / iOS) |
-| **Web Push API** (W3C 표준) | PWA 브라우저 푸시 알림 |
-| **Novu** (오픈소스, 선택 사항) | 멀티채널 알림 인프라, 인앱 알림 Inbox UI |
+| **FCM / Expo Push** | 모바일 앱 푸시 알림 (Android 우선) |
+| **Novu** (오픈소스, 선택 사항) | 멀티채널 알림 인프라, 인앱 알림 Inbox UI (추후 검토) |
 | **Slack / Discord Webhook** | 개발·운영 단계 알림 모니터링 채널 (MVP 초기) |
 
-### 4.3 AI / LLM 서비스 (선택 기능)
+### 4.3 AI / LLM 서비스
 
 | 서비스 | 용도 |
 |--------|------|
-| **OpenAI API** 또는 **Google Gemini API** | 공지 제목·본문 자동 요약, 공지 카테고리 자동 분류 |
-| **텍스트 임베딩 모델** (OpenAI Embeddings 또는 오픈소스) | 공지 벡터화 → 사용자 키워드와 코사인 유사도 기반 매칭 (유사 키워드 알림) |
+| **NCP CLOVA Studio (HCX-DASH-002)** | 공지 제목·본문 자동 요약 |
+| **텍스트 임베딩 모델** (Spring AI / BERT 등) | 공지 벡터화 → 사용자 키워드와 유사도 기반 매칭 (유사 키워드 알림, 추후 확장) |
 
 ### 4.4 기타 외부 서비스
 
 | 서비스 | 용도 |
 |--------|------|
 | **학교 이메일 인증** | 가톨릭대 학생 여부 확인 (회원가입 시) |
-| **Sentry / Datadog** | 크롤러·API 서버 오류 추적 및 모니터링 |
+| **Sentry** | 크롤러·API 서버 오류 추적 및 모니터링 (무료 Developer 플랜) |
 | **GitHub Actions** | CI/CD 파이프라인 (빌드·테스트·배포 자동화) |
-| **AWS EC2 / RDS / S3** | 서버 호스팅, DB, 정적 파일 저장 |
+| **NCP Compute Server / Object Storage** | 서버 호스팅, 정적 파일·공지 이미지 저장 |
 
 ---
 
@@ -203,21 +201,28 @@
 
 **팀원 및 역할**
 
-## 부록: 팀 구성 및 역할
-
 | 이름 | 역할 |
 |------|------|
 | 이정훈 | 팀 리드, 기획, 프론트 리드 |
 | 이기백 | 백엔드 리드 |
 | 김재민 | 백엔드 |
 
-**선택 기술 스택**
+**기술 스택 (현재 도입 기준)**
 
 | 영역 | 기술 |
 |------|------|
-| 백엔드 | Spring Boot, Spring Batch, JPA, PostgreSQL, Redis(필요시) |
-| 크롤링 | Jsoup (정적), Selenium WebDriver (동적) |
-| 프론트엔드 | React Native (모바일 앱) 또는 React PWA |
-| 알림 | FCM or Expo push or Web Push, (선택) Novu |
-| 인프라 | AWS EC2/RDS, Docker, GitHub Actions |
-| AI (선택) | OpenAI Embeddings, Gemini API |
+| 백엔드 | Spring Boot, JPA, PostgreSQL, pgmq |
+| 크롤링 | Jsoup (정적) |
+| 프론트엔드 | React Native (Expo, Android 우선) |
+| 알림 | FCM / Expo Push |
+| AI | NCP CLOVA Studio (HCX-DASH-002) |
+| 인프라 | NCP (Compute Server, Object Storage), Docker, GitHub Actions |
+
+**추후 필요 시 도입 검토**
+
+| 영역 | 기술 | 도입 조건 |
+|------|------|---------|
+| 크롤링 배치 | Spring Batch | 크롤링 작업 고도화·재처리 관리 필요 시 |
+| 동적 크롤링 | Selenium WebDriver | JS 렌더링 필요한 동적 페이지 대상 추가 시 |
+| 캐시 | Redis | 조회 트래픽 증가로 DB 부하 발생 시 |
+| AI 임베딩 | Spring AI, BERT model | 유사 키워드 매칭 기능 본격 구현 시 |
