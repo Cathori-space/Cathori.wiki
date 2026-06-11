@@ -1,7 +1,7 @@
 <h1>📅 팀 활동</h1>
 
 <details>
-<summary>회의록 (10)</summary>
+<summary> 회의록 </summary>
 
 - [[회의록(2026‐03‐19)]]
 - [[회의록(2026‐03‐26)]]
@@ -17,7 +17,7 @@
 </details>
 
 <details>
-<summary>주간보고서 (5)</summary>
+<summary>주간보고서</summary>
 
 - [[(week2) 프로젝트 기획 및 문제 정의서]]
 - [[(week3) 프로젝트 실행 계획서 및 예산 초안]]
