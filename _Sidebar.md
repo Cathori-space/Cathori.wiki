@@ -118,3 +118,10 @@
     <li>[[한글 Windows 사용자명으로 인한 IntelliJ 실행 실패]]</li>
   </ul>
 
+
+<h1> 운영 정책</h1>
+  <ul>
+    <li>[[Cathori 개인정보처리방침]]</li>
+
+  </ul>
+
