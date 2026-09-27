@@ -7,12 +7,12 @@
 </div>
 <div align="center">
 
-<img width="863" height="443" alt="image" src="https://github.com/user-attachments/assets/0317e953-04c4-4bb2-957e-0ee4bed92ab5" />
+<img width="1024" height="685" alt="image" src="https://github.com/user-attachments/assets/7370b26e-73a0-46e3-a907-8f2e0f765872" />
 
 <br/><br/>
 
 > **"관심 공지를 편하게, 놓치지 않고 알람으로"**
-> 가톨릭대학교 트리니티·학과 홈페이지 공지를 자동 수집하고,
+> OO대학교 트리니티·학과 홈페이지 공지를 자동 수집하고,
 > 사용자가 설정한 키워드와 매칭되는 공지를 푸시 알림으로 전달하는 개인화 공지 알림 서비스
 
 </div>
