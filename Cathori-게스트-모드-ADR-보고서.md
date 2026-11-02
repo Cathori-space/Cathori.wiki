@@ -23,11 +23,92 @@
 
 **Backend — Spring Boot**
 
-- 현재 인증 및 인가 구조:
-- Spring Security 설정:
-- JWT 인증 처리 방식:
-- 공지 조회 API 구조:
-- 회원 전용 API 접근 제어:
+#### 1. 현재 인증 및 인가 구조
+
+Cathori는 Spring Security와 JWT 기반의 **Stateless 인증 구조**를 사용한다.
+
+사용자는 로그인 후 발급받은 Access Token을 HTTP 요청의 `Authorization` 헤더에 포함하며, 서버는 이를 검증하여 사용자를 식별한다.
+
+현재 공지 조회를 포함한 대부분의 업무 API는 **인증된 사용자만 접근할 수 있도록 설정**되어 있다.
+
+#### 2. Spring Security 설정
+
+현재 두 개의 `SecurityFilterChain`을 통해 인증·인가 정책을 관리한다.
+
+| SecurityFilterChain | 주요 역할 |
+|---|---|
+| Actuator 전용 체인 (`@Order(1)`) | Health, Metrics 등 운영 엔드포인트 접근 제어 |
+| 일반 업무 API 체인 (`@Order(2)`) | 인증 관련 API 및 Swagger 경로 공개, 나머지 업무 API 인증 요구 |
+
+두 체인 모두 Stateless 세션 정책을 사용하며, 일반 업무 API 체인에 `JwtFilter`가 적용되어 있다.
+
+**관련 코드:** `SecurityConfig.java`
+
+#### 3. JWT 인증 처리 방식
+
+`JwtFilter`는 요청의 `Authorization` 헤더에서 Bearer Access Token을 추출하고 검증한다.
+
+- **유효한 토큰:** 사용자 정보를 조회하고 `SecurityContext`에 인증 객체를 등록한다.
+- **토큰이 없는 요청:** 인증 정보를 등록하지 않고 다음 필터로 진행한다.
+- **토큰 검증에 실패한 요청:** 현재 구현에서는 직접 오류 응답을 반환하지 않고 인증 없이 다음 필터로 진행한다.
+
+이후 Spring Security의 인가 정책에 따라 보호된 API에 대한 미인증 요청은 `401 Unauthorized` 응답을 받는다.
+
+현재 구조에서는 토큰이 없는 요청과 검증에 실패한 요청이 모두 미인증 상태로 진행한다.
+
+**관련 코드:** `JwtFilter.java`, `JwtUtil.java`, `CustomUserDetailsService.java`
+
+#### 4. 공지 조회 API 구조
+
+공지 피드·검색·상세 조회는 다음 구조를 통해 처리한다.
+
+```text
+NoticeController
+      ↓
+NoticeFeedService
+      ↓
+NoticeFeedPort / Repository
+      ↓
+NoticeFeedAdapter / Database
+```
+
+현재 공지 조회 로직은 사용자 ID와 개인화 정보에 의존한다.
+
+- **피드 조회:** 사용자의 주전공·복수전공 및 관심 태그 등을 반영한다.
+- **검색:** 학교 공통 공지와 사용자 학과 공지를 대상으로 제목을 검색한다.
+- **상세 조회:** 공지 정보와 함께 회원별 북마크 및 태그 정보를 조회한다.
+
+공지 데이터는 `sourceType`을 통해 구분된다.
+
+| `sourceType` | 공지 구분 |
+|---|---|
+| `MAIN` | 학교 공통 공지 |
+| `DEPARTMENT` | 학과별 공지 |
+
+현재 `NoticeController`는 인증된 사용자 정보를 전제로 `userId`를 추출하므로, 인증되지 않은 요청을 그대로 처리하도록 설계되어 있지 않다.
+
+**관련 코드:** `NoticeController.java`, `NoticeFeedService.java`, `NoticeFeedPort.java`, `NoticeFeedAdapter.java`
+
+#### 5. 회원 전용 API 접근 제어
+
+현재 개인화 기능은 인증된 사용자를 기준으로 처리된다.
+
+| 기능 | 현재 접근 정책 |
+|---|---|
+| 북마크 조회 및 변경 | 회원 인증 필요 |
+| 관심 태그 조회 및 관리 | 회원 인증 필요 |
+| 알림 조회 및 읽음·삭제 처리 | 회원 인증 필요 |
+| 디바이스 토큰 등록 및 해제 | 회원 인증 필요 |
+| 로그아웃 및 회원탈퇴 | 회원 인증 필요 |
+
+각 기능의 서비스 계층에서는 인증된 사용자의 ID를 기반으로 사용자별 데이터를 조회하거나 변경한다.
+
+**관련 코드:** `BookmarkController.java`, `TagController.java`, `NotificationController.java`, `UserController.java`
+
+---
+
+**정리:** 현재 Cathori 백엔드는 회원 인증을 전제로 공지 조회와 개인화 기능이 결합되어 있으며, 대부분의 업무 API에 인증을 요구하고 있다. 게스트 모드 도입을 위해서는 기존 인증·인가 경계와 공지 조회의 사용자 의존성을 검토해야 한다.
+
 
 **Frontend — React Native (Expo)**
 
