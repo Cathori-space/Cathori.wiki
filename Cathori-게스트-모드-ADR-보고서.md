@@ -96,18 +96,26 @@ flowchart TD
 
 공지 피드·검색·상세 조회는 다음 구조를 통해 처리한다.
 
+
 ##### 공지 조회 계층 구조
 
 ```mermaid
 flowchart TD
     A["NoticeController"] --> B["NoticeFeedService"]
-    B --> C["NoticeFeedPort / Repository"]
-    C --> D["NoticeFeedAdapter / Database"]
 
-    E["인증된 사용자 ID"] -.-> A
-    E -.-> B
-    F["학과 및 관심 태그 정보"] -.-> B
+    B -->|"피드·검색"| C["NoticeFeedPort"]
+    C --> D["NoticeFeedAdapter / JDBC"]
+
+    B -->|"상세 조회"| E["NoticeRepository / JPA"]
+    B -.->|"회원 개인화 조회"| F["Bookmark / Tag 조회 계층"]
+
+    D --> G[("Database")]
+    E --> G
+    F --> G
 ```
+
+> 위 다이어그램은 현재 코드의 주요 조회 경로를 단순화한 구조이며, 모든 Repository와 호출 관계를 표현한 것은 아니다.
+
 
 현재 공지 조회 로직은 사용자 ID와 개인화 정보에 의존한다.
 
@@ -421,7 +429,15 @@ flowchart TD
 ---
 
 
-## 2. 후보군 (Candidates)
+## 2. 후보군 및 비교 (Candidates & Comparison)
+
+#### 검토 목적
+
+현재 Cathori는 Spring Security와 JWT 기반 Stateless 인증을 사용하며, 대부분의 업무 API가 회원 인증을 요구한다.
+
+게스트 모드에서는 회원가입 및 로그인 없이 학교 공통 공지를 조회할 수 있어야 하므로, JWT 없이 비인증 요청을 허용하는 방식과 게스트 전용 JWT를 발급하는 방식을 비교한다.
+
+기존 회원의 인증 및 토큰 재발급 흐름에 미치는 영향도 함께 고려한다.
 
 ### 2.1 게스트 인증·인가 처리 방식
 
