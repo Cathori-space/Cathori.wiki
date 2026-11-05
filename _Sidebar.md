@@ -33,7 +33,7 @@
     <li>[[Cathori 서비스 워크플로우 기획서]]</li>
     <li>[[Cathori 예산안 변천 통합 문서]]</li>
     <li>[[Cathori 게스트 모드 PRD v1.1]]</li>
-    <li>[[Cathori 이메일 제한 및 인증 개선 PRD]]</li>
+    <li>[[Cathori 이메일 제한 및 인증번호 기능 개선 PRD]]</li>
     <li>[[Cathori 비밀번호 변경 및 찾기 PRD]]</li>
   </ul>
 
