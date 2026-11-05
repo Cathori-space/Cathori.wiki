@@ -65,7 +65,7 @@
       <li>[[알림 리스트 데이터 저장 방식 도입 ADR 보고서]]</li>
       <li>[[인프라(배포 환경) 선정 검토 ADR 보고서]]</li>
       <li>[[Cathori 게스트 모드 PRD v1.1]]</li>
-      <li>[[Cathori 게스트 모드 ADR 보고서]]</li>
+      <li>[[Cathori 게스트 모드 ADR 보고서 v1.0]]</li>
     </ul>
 
 <h1>🎓 학습 자료</h1>
