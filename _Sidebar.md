@@ -32,6 +32,8 @@
     <li>[[Cathori 공지 소스 레벨화 설계 & 설문조사 계획]]</li>
     <li>[[Cathori 서비스 워크플로우 기획서]]</li>
     <li>[[Cathori 예산안 변천 통합 문서]]</li>
+    <li>[[Cathori 게스트 모드 PRD v1.1]]</li>
+    <li>[[Cathori 비밀번호 변경 및 찾기 PRD]]</li>
   </ul>
 
 <h1>🔍 리서치</h1>
@@ -64,7 +66,6 @@
       <li>[[알림 발송 방식 도입 ADR 보고서]]</li>
       <li>[[알림 리스트 데이터 저장 방식 도입 ADR 보고서]]</li>
       <li>[[인프라(배포 환경) 선정 검토 ADR 보고서]]</li>
-      <li>[[Cathori 게스트 모드 PRD v1.1]]</li>
       <li>[[Cathori 게스트 모드 ADR 보고서 v1.0]]</li>
     </ul>
 
