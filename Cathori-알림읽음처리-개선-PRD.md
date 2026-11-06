@@ -2,7 +2,7 @@
 > **작성자** · 이기백\
 > **버전** · v1.0.2\
 > **작성일** · 2026-11-06\
-> **상태** · 🟡 검토 중
+> **상태** ·  🟢 검토 완료 
 
 ---
 
@@ -81,4 +81,4 @@
 
 ## 관련 문서
 
-- [ADR · 알림 읽음 처리 기준 및 상태 표시](./Cathori_Notification_Read_ADR.md)
+- [ADR · 알림 읽음 처리 기준 및 상태 표시](https://github.com/Cathori-space/Cathori/wiki/Cathori-%EC%95%8C%EB%A6%BC%EC%9D%BD%EC%9D%8C%EC%B2%98%EB%A6%AC-%EA%B0%9C%EC%84%A0-ADR)
