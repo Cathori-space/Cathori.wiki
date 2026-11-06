@@ -44,4 +44,4 @@
 
 ## 관련 문서
 
-- [PRD · 알림 읽음 처리 개선](./Cathori_Notification_Read_PRD.md)
+- [PRD · 알림 읽음 처리 개선](https://github.com/Cathori-space/Cathori/wiki/Cathori-%EC%95%8C%EB%A6%BC%EC%9D%BD%EC%9D%8C%EC%B2%98%EB%A6%AC-%EA%B0%9C%EC%84%A0-PRD)
