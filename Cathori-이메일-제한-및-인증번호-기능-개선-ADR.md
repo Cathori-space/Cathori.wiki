@@ -8,7 +8,7 @@
 >
 > **적용 버전:** v1.0.2 · **마일스톤:** [S3] (v1.0.2) 다시 시작
 >
-> **관련 문서:** 이메일 인증 개선 PRD (#215) / 비밀번호 변경·찾기 PRD·ADR (같은 인증 모듈을 공유)
+> **관련 문서:** [이메일 인증 개선 PRD](https://github.com/Cathori-space/Cathori/wiki/Cathori-%EC%9D%B4%EB%A9%94%EC%9D%BC-%EC%A0%9C%ED%95%9C-%EB%B0%8F-%EC%9D%B8%EC%A6%9D%EB%B2%88%ED%98%B8-%EA%B8%B0%EB%8A%A5-%EA%B0%9C%EC%84%A0-PRD) / 비밀번호 변경·찾기 PRD·ADR (같은 인증 모듈을 공유)
 
 ---
 
