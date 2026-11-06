@@ -36,6 +36,7 @@
     <li>[[Cathori 이메일 제한 및 인증번호 기능 개선 PRD]]</li>
     <li>[[Cathori 비밀번호 변경 및 찾기 PRD]]</li>
     <li>[[Cathori 앱 리뷰 팝업창 PRD]]</li>
+    <li>[[Cathori 알림읽음처리 개선 PRD]]</li>
   </ul>
 
 <h1>🔍 리서치</h1>
