@@ -72,7 +72,7 @@
       <li>[[Cathori 게스트 모드 ADR 보고서 v1.0]]</li>
       <li>[[앱 리뷰 요청 기능 ADR]]</li>
       <li>[[Cathori 알림읽음처리 개선 ADR]]</li>
-      <li>[[Cathori 이메일 인증 개선 ADR]]</li>
+      <li>[[Cathori 이메일 제한 및 인증번호 기능 개선 ADR]]</li>
     </ul>
 
 <h1>🎓 학습 자료</h1>
