@@ -73,6 +73,7 @@
       <li>[[앱 리뷰 요청 기능 ADR]]</li>
       <li>[[Cathori 알림읽음처리 개선 ADR]]</li>
       <li>[[Cathori 이메일 제한 및 인증번호 기능 개선 ADR]]</li>
+      <li>[[Cathori 비밀번호 변경 및 찾기 ADR]]</li>
     </ul>
 
 <h1>🎓 학습 자료</h1>
