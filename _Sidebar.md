@@ -37,13 +37,21 @@
 <h1> 💡 기획 </h1>
 
 <details>
-<summary> 기획서 · PRD </summary>
+<summary> 기획서 </summary>
 
 <ul>
   <li>[[Cathori 프로젝트 기획 및 문제 정의서]]</li>
   <li>[[Cathori 공지 소스 레벨화 설계 & 설문조사 계획]]</li>
   <li>[[Cathori 서비스 워크플로우 기획서]]</li>
   <li>[[Cathori 예산안 변천 통합 문서]]</li>
+</ul>
+
+</details>
+
+<details>
+<summary> PRD </summary>
+
+<ul>
   <li>[[Cathori 게스트 모드 PRD v1.1]]</li>
   <li>[[Cathori 이메일 제한 및 인증번호 기능 개선 PRD]]</li>
   <li>[[Cathori 비밀번호 변경 및 찾기 PRD]]</li>
