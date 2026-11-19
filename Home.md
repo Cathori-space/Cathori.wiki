@@ -61,7 +61,7 @@
 
 | 이름 | 역할 | GitHub |
 |------|------|--------|
-| 이정훈 | Team Lead · 기획 · Full-stack | [@tomass22](https://github.com/tomass22) |
-| 이기백 | Full-stack | [@NiceLeeMan](https://github.com/NiceLeeMan) |
-| 김재민 | Backend · 서버 | [@leasenose](https://github.com/leasenose) |
-| 김인성 | Full-stack | [@shawn9272](https://github.com/shawn9272) |
+| 이정훈 | 리더 · 기획 · 풀스택 | [@tomass22](https://github.com/tomass22) |
+| 이기백 | 풀스택 | [@NiceLeeMan](https://github.com/NiceLeeMan) |
+| 김인성 | 풀스택 | [@shawn9272](https://github.com/shawn9272) |
+| 김재민 | 백엔드 | [@leasenose](https://github.com/leasenose) |
