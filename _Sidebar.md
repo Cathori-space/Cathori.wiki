@@ -90,17 +90,17 @@
 <summary> ⚖️ ADR 문서 </summary>
 
 <ul>
-  <li>[[S1-PostgreSQL 기반 메시지 큐 도입 ADR 보고서]]</li>
-  <li>[[S1-Spring Batch 도입 검토 ADR 보고서 V1]]</li>
-  <li>[[S1-알림 발송 트리거 정책 결정 보고서]]</li>
-  <li>[[S1-알림 발송 방식 도입 ADR 보고서]]</li>
-  <li>[[S1-알림 리스트 데이터 저장 방식 도입 ADR 보고서]]</li>
-  <li>[[S2-인프라(배포 환경) 선정 검토 ADR 보고서]]</li>
-  <li>[[S3-Cathori 게스트 모드 ADR 보고서 v1.0]]</li>
-  <li>[[S3-앱 리뷰 요청 기능 ADR]]</li>
-  <li>[[S3-Cathori 알림읽음처리 개선 ADR]]</li>
-  <li>[[S3-Cathori 이메일 제한 및 인증번호 기능 개선 ADR]]</li>
-  <li>[[S3-Cathori 비밀번호 변경 및 찾기 ADR]]</li>
+  <li>[[S1‐PostgreSQL 기반 메시지 큐 도입 ADR 보고서]]</li>
+  <li>[[S1‐Spring Batch 도입 검토 ADR 보고서 V1]]</li>
+  <li>[[S1‐알림 발송 트리거 정책 결정 보고서]]</li>
+  <li>[[S1‐알림 발송 방식 도입 ADR 보고서]]</li>
+  <li>[[S1‐알림 리스트 데이터 저장 방식 도입 ADR 보고서]]</li>
+  <li>[[S2‐인프라(배포 환경) 선정 검토 ADR 보고서]]</li>
+  <li>[[S3‐Cathori 게스트 모드 ADR 보고서 v1.0]]</li>
+  <li>[[S3‐앱 리뷰 요청 기능 ADR]]</li>
+  <li>[[S3‐Cathori 알림읽음처리 개선 ADR]]</li>
+  <li>[[S3‐Cathori 이메일 제한 및 인증번호 기능 개선 ADR]]</li>
+  <li>[[S3‐Cathori 비밀번호 변경 및 찾기 ADR]]</li>
 </ul>
 
 </details>
