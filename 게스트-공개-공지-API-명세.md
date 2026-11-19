@@ -29,4 +29,4 @@
 
 구현·리뷰 기준은 [PR #242](https://github.com/Cathori-space/Cathori/pull/242)입니다. PR 반영 상태와 운영 배포 상태는 별도로 확인합니다.
 
-관련 설계: [[Cathori 게스트 모드 ADR 보고서 v1.0]]
+관련 설계: [[S3-Cathori 게스트 모드 ADR 보고서 v1.0]]
