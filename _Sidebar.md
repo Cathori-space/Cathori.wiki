@@ -110,6 +110,7 @@
   <li>[[S3‐Cathori 알림읽음처리 개선 ADR]]</li>
   <li>[[S3‐Cathori 이메일 제한 및 인증번호 기능 개선 ADR]]</li>
   <li>[[S3‐Cathori 비밀번호 변경 및 찾기 ADR]]</li>
+  <li>[[S3‐알림 읽음 처리와 공지 상세 이동 분리ADR]]</li>
 </ul>
 
 </details>
