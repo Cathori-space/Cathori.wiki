@@ -1,6 +1,5 @@
 <html>
 <body>
-<!--StartFragment--><h1>PRD — Cathori 알림 읽음 정책</h1>
 <blockquote>
 <p><strong>프로젝트:</strong> Cathori — 알림 읽음 정책 개선</p>
 <p><strong>버전:</strong> v1.0</p>
