@@ -57,6 +57,7 @@
   <li>[[Cathori 비밀번호 변경 및 찾기 PRD]]</li>
   <li>[[Cathori 앱 리뷰 팝업창 PRD]]</li>
   <li>[[Cathori 알림읽음처리 개선 PRD]]</li>
+  <li>[[Cathori 알림읽음처리 정책 이전 상태로 변경 PRD]]</li>
 </ul>
 
 </details>
