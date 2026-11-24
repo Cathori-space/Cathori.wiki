@@ -104,5 +104,5 @@
 
 ## 6. 참고 자료 (References)
 
-- Cathori 알림 읽음 정책 PRD
+- [알림읽음처리 정책변경PRD](https://github.com/Cathori-space/Cathori/wiki/Cathori-%EC%95%8C%EB%A6%BC%EC%9D%BD%EC%9D%8C%EC%B2%98%EB%A6%AC-%EC%A0%95%EC%B1%85-%EC%9D%B4%EC%A0%84-%EC%83%81%ED%83%9C%EB%A1%9C-%EB%B3%80%EA%B2%BD-PRD)
 - 이슈 #270 — 알림 읽음 처리 정책 및 UI 반영
