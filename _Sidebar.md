@@ -58,6 +58,7 @@
   <li>[[Cathori 앱 리뷰 팝업창 PRD]]</li>
   <li>[[Cathori 알림읽음처리 개선 PRD]]</li>
   <li>[[Cathori 알림읽음처리 정책 이전 상태로 변경 PRD]]</li>
+  <li>[[Cathori 푸시 알림 클릭 시 읽음 처리 복구 PRD]]</li>
 </ul>
 
 </details>
@@ -111,6 +112,8 @@
   <li>[[S3‐Cathori 이메일 제한 및 인증번호 기능 개선 ADR]]</li>
   <li>[[S3‐Cathori 비밀번호 변경 및 찾기 ADR]]</li>
   <li>[[S3‐알림 읽음 처리와 공지 상세 이동 분리ADR]]</li>
+  <li>[[S3‐알림 읽음 처리와 공지 상세 이동 분리ADR]]</li>
+  <li>[[Cathori 푸시 알림 클릭 시 읽음 처리 복구 ADR]]</li>
 </ul>
 
 </details>
