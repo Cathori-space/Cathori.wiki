@@ -116,6 +116,7 @@
   <li>[[S3‐알림 읽음 처리와 공지 상세 이동 분리ADR]]</li>
   <li>[[S3‐알림 읽음 처리와 공지 상세 이동 분리ADR]]</li>
   <li>[[Cathori 푸시 알림 클릭 시 읽음 처리 복구 ADR]]</li>
+  <li>[[Grafana Cloude로의 이전 검토 보고서 ADR]]</li>
 </ul>
 
 </details>
